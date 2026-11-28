@@ -23,6 +23,7 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import dagger.hilt.android.AndroidEntryPoint
 import org.eu.exodus_privacy.exodusprivacy.ExodusUpdateService
 import org.eu.exodus_privacy.exodusprivacy.R
+import org.eu.exodus_privacy.exodusprivacy.RefreshProgress
 import org.eu.exodus_privacy.exodusprivacy.databinding.FragmentAppsBinding
 import org.eu.exodus_privacy.exodusprivacy.fragments.apps.model.AppsRVAdapter
 import org.eu.exodus_privacy.exodusprivacy.utils.getColumnScreen
@@ -174,6 +175,9 @@ class AppsFragment : Fragment(R.layout.fragment_apps), Toolbar.OnMenuItemClickLi
         ExodusUpdateService.isRunning.asLiveData().observe(viewLifecycleOwner) { running ->
             binding.progress.isVisible = running
         }
+        ExodusUpdateService.progress.asLiveData().observe(viewLifecycleOwner) { progress ->
+            showRefreshProgress(progress)
+        }
 
         // Preserve the state of the sort menu on orientation change
         viewModel.currentSortType.observe(viewLifecycleOwner) { sortType ->
@@ -257,6 +261,22 @@ class AppsFragment : Fragment(R.layout.fragment_apps), Toolbar.OnMenuItemClickLi
                 action = ExodusUpdateService.START_SERVICE
                 activity?.startService(this)
             }
+        }
+    }
+
+    private fun showRefreshProgress(progress: RefreshProgress?) {
+        val progressBar = binding.progress
+        if (progress == null || progress.total <= 0) {
+            if (!progressBar.isIndeterminate) {
+                // The mode can only go back to indeterminate while the bar is hidden
+                val visible = progressBar.isVisible
+                progressBar.isVisible = false
+                progressBar.isIndeterminate = true
+                progressBar.isVisible = visible
+            }
+        } else {
+            progressBar.max = progress.total
+            progressBar.setProgressCompat(progress.current, true)
         }
     }
 }
