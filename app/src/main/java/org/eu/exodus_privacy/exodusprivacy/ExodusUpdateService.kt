@@ -52,6 +52,11 @@ class ExodusUpdateService : LifecycleService() {
             private set(value) {
                 isRunningState.value = value
             }
+
+        private val progressState = MutableStateFlow<RefreshProgress?>(null)
+
+        // Apps already processed during a refresh, null while trackers are being fetched
+        val progress: StateFlow<RefreshProgress?> = progressState.asStateFlow()
         const val SERVICE_ID = 1
         const val FIRST_TIME_START_SERVICE = "first_time_start_service"
         const val START_SERVICE = "start_service"
@@ -152,6 +157,7 @@ class ExodusUpdateService : LifecycleService() {
         val numberOfInstalledPackages = validPackages.size
 
         if (networkConnected) {
+            progressState.value = null
             IS_SERVICE_RUNNING = true
 
             if (ActivityCompat.checkSelfPermission(
@@ -309,7 +315,9 @@ class ExodusUpdateService : LifecycleService() {
     private suspend fun fetchApps() {
         try {
             applicationList = exodusPackageRepository.getApplicationList(validPackages)
-            applicationList.forEach { app ->
+            val totalApps = applicationList.size
+            progressState.value = RefreshProgress(0, totalApps)
+            applicationList.forEachIndexed { index, app ->
                 val appDetailList =
                     exodusAPIRepository.getAppDetails(app.packageName).toMutableList()
 
@@ -357,6 +365,7 @@ class ExodusUpdateService : LifecycleService() {
                     }
                 }
                 currentSize.postValue(currentSize.value!! + 1)
+                progressState.value = RefreshProgress(index + 1, totalApps)
             }
 
             totalNumberOfAppsHavingTrackers = countAppsHavingTrackers(appList)
@@ -403,6 +412,7 @@ class ExodusUpdateService : LifecycleService() {
 
     private fun stopService() {
         IS_SERVICE_RUNNING = false
+        progressState.value = null
         notificationManager.cancel(SERVICE_ID)
         job.cancel()
         stopSelf()
@@ -416,3 +426,5 @@ class ExodusUpdateService : LifecycleService() {
         }
     }
 }
+
+data class RefreshProgress(val current: Int, val total: Int)
