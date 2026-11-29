@@ -91,9 +91,9 @@ https://crowdin.com/project/exodus-android-app
 - To execute tests move [network_security_config.xml](/doc/network_security_config.xml) to [/app/src/main/res/xml](/app/src/main/res/xml)
 - Add ```android:networkSecurityConfig="@xml/network_security_config"``` in [AndroidManifest.xml](/app/src/main/AndroidManifest.xml)
 
-### How to use app on Android 5
+### How to use app on Android 6
 
-- We have recently drop the support of Android 5, but 3.3.0 version continue to be available [here](https://github.com/Exodus-Privacy/exodus-android-app/releases/tag/release-v3.3.0)
+- We have recently drop the support of Android 6, but 3.4.0 version continue to be available [here](https://github.com/Exodus-Privacy/exodus-android-app/releases/tag/release-v3.4.0)
 
 ### Links
 

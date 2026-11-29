@@ -28,7 +28,7 @@ android {
         }
     defaultConfig {
         applicationId = "org.eu.exodus_privacy.exodusprivacy"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
         versionCode = 24
         versionName = "3.4.0"
