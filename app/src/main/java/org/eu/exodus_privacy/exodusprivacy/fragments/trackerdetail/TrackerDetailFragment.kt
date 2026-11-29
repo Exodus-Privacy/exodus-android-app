@@ -157,6 +157,7 @@ class TrackerDetailFragment : Fragment(R.layout.fragment_tracker_detail) {
 
     override fun onDestroyView() {
         super.onDestroyView()
+		binding.toolbarTD.setNavigationOnClickListener(null)
         binding.toolbarTD.setOnMenuItemClickListener(null)
         _binding = null
     }
