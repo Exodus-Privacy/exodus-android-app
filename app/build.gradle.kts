@@ -21,8 +21,11 @@ configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
 
 android {
     namespace = "org.eu.exodus_privacy.exodusprivacy"
-    compileSdk = 37
-
+    compileSdk {
+            version = release(37) {
+                minorApiLevel = 1
+            }
+        }
     defaultConfig {
         applicationId = "org.eu.exodus_privacy.exodusprivacy"
         minSdk = 23
