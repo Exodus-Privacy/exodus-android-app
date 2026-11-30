@@ -1,7 +1,7 @@
 ---
 name: Build
 env:
-    EXODUS_API_KEY: ${{secrets.EXODUS_API_KEY}}
+    EXODUS_API_KEY: ${{secrets.EXODUS_API_KEY}} #https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets#using-secrets-in-a-workflow
 on:
   push:
     branches:
