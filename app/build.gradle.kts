@@ -15,7 +15,7 @@ ksp {
 }
 
 configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
-    version.set("1.3.0")
+    version.set("1.6.0")
     android.set(true)
 }
 
