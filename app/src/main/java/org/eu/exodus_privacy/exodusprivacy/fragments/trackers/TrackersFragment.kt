@@ -19,6 +19,7 @@ import org.eu.exodus_privacy.exodusprivacy.databinding.FragmentTrackersBinding
 import org.eu.exodus_privacy.exodusprivacy.fragments.trackers.model.TrackersRVAdapter
 import org.eu.exodus_privacy.exodusprivacy.utils.getColumnScreen
 import org.eu.exodus_privacy.exodusprivacy.utils.openURL
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class TrackersFragment : Fragment(R.layout.fragment_trackers) {
@@ -41,7 +42,7 @@ class TrackersFragment : Fragment(R.layout.fragment_trackers) {
         postponeEnterTransition()
         view.doOnPreDraw { startPostponedEnterTransition() }
 		
-		val toolbar = binding.toolbar
+		val toolbar = binding.toolbarTrackers
         toolbar.menu.clear()
         toolbar.inflateMenu(R.menu.trackers_menu)
 		toolbar.setOnMenuItemClickListener {
