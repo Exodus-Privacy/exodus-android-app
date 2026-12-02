@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import androidx.browser.customtabs.CustomTabsIntent
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
@@ -17,6 +18,8 @@ import org.eu.exodus_privacy.exodusprivacy.R
 import org.eu.exodus_privacy.exodusprivacy.databinding.FragmentTrackersBinding
 import org.eu.exodus_privacy.exodusprivacy.fragments.trackers.model.TrackersRVAdapter
 import org.eu.exodus_privacy.exodusprivacy.utils.getColumnScreen
+import org.eu.exodus_privacy.exodusprivacy.utils.openURL
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class TrackersFragment : Fragment(R.layout.fragment_trackers) {
@@ -25,12 +28,35 @@ class TrackersFragment : Fragment(R.layout.fragment_trackers) {
     private val binding get() = _binding!!
 
     private val viewModel: TrackersViewModel by viewModels()
+	
+	@Inject
+    lateinit var customTabsIntent: CustomTabsIntent
+	
+	companion object {
+		private const val topTrackersURL = "https://reports.exodus-privacy.eu.org/trackers/stats/"
+	}
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentTrackersBinding.bind(view)
         postponeEnterTransition()
         view.doOnPreDraw { startPostponedEnterTransition() }
+		
+		val toolbar = binding.toolbarTrackers
+        toolbar.menu.clear()
+        toolbar.inflateMenu(R.menu.trackers_menu)
+		toolbar.setOnMenuItemClickListener {
+            when (it.itemId) {
+                R.id.top_trackers -> {
+                    openURL(
+                        customTabsIntent,
+                        view.context,
+                        topTrackersURL,
+                    )
+                }
+            }
+            true
+        }
 
         // Adjust UI components for edge to edge
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, windowInsets ->
