@@ -1,0 +1,6 @@
+- Ajout d'un bouton pour voir les pisteurs les plus fréquents
+- Affichage du pourcentage de progression dans la barre de progression
+- Correction du second lancement de l'actualisation au premier démarrage
+- Correction des applications désinstallées toujours visible dans la liste des applications
+- Correction de bugs visuels et de bug de navigation
+- Suppression du support d'Android 6
