@@ -22,3 +22,5 @@ ktlint_standard_condition-wrapping = disabled
 ktlint_standard_class-signature = disabled
 ktlint_standard_condition-wrapping = disabled
 ktlint_standard_function-literal = disabled
+ktlint_standard_blank-line-between-when-conditions = disabled
+ktlint_standard_when-entry-bracing = disabled
