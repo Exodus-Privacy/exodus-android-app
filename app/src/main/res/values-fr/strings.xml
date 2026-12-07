@@ -68,6 +68,7 @@
         <item quantity="one"><xliff:g id="percentage">%1$d</xliff:g>%% | <xliff:g id="apps">%2$d</xliff:g> app</item>
         <item quantity="other"><xliff:g id="percentage">%1$d</xliff:g>%% | <xliff:g id="apps">%2$d</xliff:g> apps</item>
     </plurals>
+    <string name="open_top_trackers_page">Ouvrir la page pisteurs les plus fréquents</string>
     <!-- TrackersDetail Fragment -->
     <string name="open_tracker_page">Ouvrir le site web du pisteur</string>
     <string name="detection_rules">Règles de détection</string>
