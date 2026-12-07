@@ -385,12 +385,12 @@ class ExodusUpdateService : LifecycleService() {
             applicationListAfterUninstall.forEach { packageNameListAfterUninstall.add(it.packageName) }
             val packageNameList = exodusDatabaseRepository.getAllPackageNames().toMutableList()
             val listOfPackageNameToBeRemove = mutableListOf<String>()
-            if (packageNameList.size > packageNameListAfterUninstall.size) {
-                packageNameList.forEach {
-                    if (!packageNameListAfterUninstall.contains(it)) {
-                        listOfPackageNameToBeRemove.add(it)
-                    }
+            packageNameList.forEach {
+                if (!packageNameListAfterUninstall.contains(it)) {
+                    listOfPackageNameToBeRemove.add(it)
                 }
+            }
+            if (listOfPackageNameToBeRemove.isNotEmpty()) {
                 exodusDatabaseRepository.deleteApps(listOfPackageNameToBeRemove)
             }
         } catch (e: Exception) {
