@@ -272,6 +272,7 @@ class AppsFragment : Fragment(R.layout.fragment_apps), Toolbar.OnMenuItemClickLi
                 val visible = progressBar.isVisible
                 progressBar.isVisible = false
                 progressBar.isIndeterminate = true
+				progressBar.setProgressCompat(0, false)
                 progressBar.isVisible = visible
             }
         } else {
