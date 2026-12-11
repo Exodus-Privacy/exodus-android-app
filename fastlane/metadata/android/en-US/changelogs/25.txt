@@ -1,0 +1,6 @@
+- Add a button to see most frequent trackers
+- Show the progress percentage in the progress bar
+- Fix second launch of refresh at the first start
+- Fix uninstalled apps always visible in apps list
+- Fix visual bugs and navigation
+- Drop support of Android 6
