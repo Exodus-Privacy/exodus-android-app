@@ -5,7 +5,6 @@
     <string name="permissions">Autorizaciones</string>
     <string name="not_connected">Sin conexión a Internet</string>
     <string name="settings">Configuración</string>
-    <string name="version_mismatch">.</string>
     <string name="version_unavailable"></string>
     <string name="refresh">Actualizar</string>
     <string name="cancel">Cancelar</string>
@@ -22,7 +21,6 @@
     <string name="sort_by_creation_date">Fecha de creación</string>
     <!-- Apps Fragment -->
     <string name="fetching_apps">Se está actualizando la base de datos.</string>
-    <string name="no_search_results">.</string>
     <!-- About Fragment -->
     <string name="appLanguage">Idioma</string>
     <string name="chooseTheme">Tema</string>
